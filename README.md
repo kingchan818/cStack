@@ -23,6 +23,7 @@ The workflow runs top to bottom: shape the idea, write the spec, cut tickets, bu
 | `handoff` | Writes a handoff so another session can continue. | Matt Pocock |
 | `unslop` | Cuts AI tells from writing. | Poteto |
 | `bro` | Restates the last message in plain language. | Poteto |
+| `in-your-own-words` | Restates what you think the user's goal and problem are, to check understanding. | Own |
 
 ## Install
 
