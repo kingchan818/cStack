@@ -17,6 +17,7 @@ The workflow runs top to bottom: shape the idea, write the spec, cut tickets, bu
 | --- | --- | --- |
 | `grill-with-docs` | Grills you on a plan against the project's docs and glossary. | Matt Pocock |
 | `wayfinder` | Maps an unclear problem into questions to answer first. | Matt Pocock |
+| `reframe` | Finds the technical terms for your idea, checks real examples, and rewrites your description. | Poteto |
 | `to-spec` | Turns the conversation into a spec. | Matt Pocock |
 | `to-tickets` | Breaks a spec into tracer-bullet tickets with blocking edges. | Matt Pocock |
 | `run-tickets` | Asks which task agent, QA agent and reviewer council (1–4) to use, then builds the tickets autonomously on a branch ahead of master. | Own |
