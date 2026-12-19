@@ -25,6 +25,7 @@ The workflow runs top to bottom: shape the idea, write the spec, cut tickets, bu
 | `unslop` | Cuts AI tells from writing. | Poteto |
 | `bro` | Restates the last message in plain language. | Poteto |
 | `in-your-own-words` | Restates what you think the user's goal and problem are, to check understanding. | Own |
+| `full-stop` | Finish the task end-to-end to a merge-ready PR, then stop. Never merges. Trigger: "full stop". | Theo Browne |
 
 ## Install
 
@@ -43,4 +44,4 @@ cd cStack && ./install.sh
 
 ## Credits
 
-Skills marked Matt Pocock come from [mattpocock/skills](https://github.com/mattpocock/skills) under the MIT licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Skills marked Poteto are adapted from [poteto](https://github.com/poteto)'s skills.
+The `full-stop` skill comes from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) under the MIT licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Skills marked Matt Pocock come from [mattpocock/skills](https://github.com/mattpocock/skills) under the MIT licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Skills marked Poteto are adapted from [poteto](https://github.com/poteto)'s skills.
