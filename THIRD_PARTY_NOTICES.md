@@ -26,7 +26,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The `full-stop` skill comes from https://github.com/t3dotgg/tstack, distributed under this licence:
+The `full-stop` and `council` skills come from https://github.com/t3dotgg/tstack, distributed under this licence:
 
 ```
 MIT License
