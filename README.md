@@ -1,6 +1,6 @@
 # cStack
 
-cStack keeps `run-tickets` and `review-with-me` in [skills/](skills/). The [skills.sh CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-install) restores third-party skills from the commits and hashes in [skills-lock.json](skills-lock.json).
+cStack keeps `run-tickets`, `review-with-me` and `verify-findings` in [skills/](skills/). The [skills.sh CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-install) restores third-party skills from the commits and hashes in [skills-lock.json](skills-lock.json).
 
 ## Contents
 
@@ -19,7 +19,8 @@ cStack keeps `run-tickets` and `review-with-me` in [skills/](skills/). The [skil
 | `to-spec` | Turns the conversation into a spec. | Matt Pocock |
 | `to-tickets` | Breaks a spec into tracer-bullet tickets with blocking edges. | Matt Pocock |
 | `run-tickets` | Asks which task agent, QA agent and reviewer council (1–4) to use, then builds the tickets autonomously on a branch ahead of master. | Own |
-| `review-with-me` | Say “review with me” to pick 1–4 reviewers. They choose the code worth reading and list confirmed and possible bugs separately. You review one decision at a time and can resume later. | Own |
+| `review-with-me` | Say “review with me” to pick 1–4 reviewers. They choose the code worth reading and automatically run `verify-findings` on suspected bugs. You review one decision at a time and can resume later. | Own |
+| `verify-findings` | Checks existing review claims against real callers and contracts, challenges disputed evidence and separates confirmed defects from open questions. | Own |
 | `handoff` | Writes a handoff so another session can continue. | Matt Pocock |
 | `unslop` | Cuts AI tells from writing. | Poteto |
 | `bro` | Restates the last message in plain language. | Poteto |

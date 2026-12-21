@@ -28,20 +28,26 @@ For a **new review**, establish the exact comparison. Show the repository, branc
 2. **Agree on the reading order.** Merge overlapping nominations. Share only the proposed code locations and decision rationales for one focused discussion of priorities and omissions. In T3 use fresh review delegates for this exchange. With one reviewer, challenge the choices yourself. Preserve material dissent and identify missing reviewers. No second full scan.
 3. **Check the selection.** Favor intentional changes to contracts, business rules, ownership of data, irreversible actions and user-visible defaults. Include decisions even when tests pass. For each pick, remove the bug claim mentally. If no human decision remains, move it to the bug list. Neither bug count nor suspected severity sets the reading order.
 
+## Verify findings before reporting
+
+Automatically read and apply [verify-findings](../verify-findings/SKILL.md) to every suspected defect, including facilitator findings. Start after independent nominations, alongside the priority discussion when possible. Keep bug evidence out of ranking briefs. No raw reviewer verdicts in progress updates. If the companion is unavailable, disclose the gap and mark claims pending.
+
+Show the reading list and begin the walkthrough while verification runs. If needed, give a pending count and deliver verified bug notes together at the next natural pause without losing the current decision. On resume, restore claim IDs, evidence and round counts before continuing.
+
 ## Show two separate lists in chat
 
 **Code to review** comes first. Show up to five ranked entries per batch. Each links to the changed function or hunk, names the commit or PR when useful, summarizes the behavior change and says what the human should decide. Identify what they can skim. Keep tests and mechanical churn in supporting notes unless the user asks. Count any remaining critical decisions and retain them for later. Never pad the list.
 
-**Bug notes** follow the reading list. Show each distinct concern briefly in chat, including speculative bugs. Group confirmed and speculative items separately. Keep the full evidence in the notes. These items never consume a reading slot or require a detour. If none surfaced, skip this section.
+**Bug notes** follow the reading list. Show each distinct concern briefly in chat, including speculative bugs. Group confirmed and speculative items separately. Keep the full evidence in the notes. These items never consume a reading slot or require a detour. Count disproved claims in one line and link the notes. If no claims surfaced, skip this section.
 
 - **Confirmed** — Link the code and state the supported trigger and observed or demonstrated outcome.
 - **Speculative** — Link the code, state what might happen under which condition, and name the missing evidence or smallest check. A synthetic failure with unknown real-world reachability belongs here. Omit disproved claims and scenarios the user has ruled out unless new evidence changes them.
 
-Check the diff and real callers for accuracy. Avoid expanding the walkthrough into a bug hunt. Investigate further when the human asks.
+Record evidence, dissent, dismissals and human overrides by claim ID. Keep verification scoped to reported claims.
 
 ## Walk through one decision at a time
 
-After the lists, return to the first code selection. Show a precise file and line link and the smallest useful before/after excerpt. Explain the trade-off in plain language, ask one question and wait. For example, a walkthrough might open like this.
+After the reading list, return to the first code selection. Show a precise file and line link and the smallest useful before/after excerpt. Explain the trade-off in plain language, ask one question and wait. For example, a walkthrough might open like this.
 
 > **1/4 · When does a draft expire?**
 >

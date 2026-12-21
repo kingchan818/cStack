@@ -1,0 +1,3 @@
+interface:
+  display_name: "Verify Findings"
+  short_description: "Check code review claims against real callers and contracts"
