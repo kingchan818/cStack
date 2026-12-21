@@ -1,11 +1,11 @@
 ---
 name: review-with-me
-description: "Guide a human through critical code changes with a user-selected reviewer council and resumable notes. Use for 'review with me', 'let’s review together', 'pair review', 'walk me through this diff', 'guide me through this PR', or 'resume our review'. Leave standalone council requests and ordinary code reviews to their own workflows."
+description: "Let a user-selected council pick the code a human should read, then walk through one decision at a time. List suspected bugs separately. Use for 'review with me', 'let’s review together', 'pair review', 'walk me through this diff', 'guide me through this PR', or 'resume our review'. Leave standalone council requests and ordinary code reviews to their own workflows."
 ---
 
 # Review with me
 
-Ask the reviewers one question. **If the human has 15 minutes, which behavior changes most need their judgment?** The human makes the final decision.
+Give the human a reading list they can open in their diff viewer. Ask every reviewer **“If every change worked exactly as designed, which lines would you still want the human to read in 15 minutes, and why?”** The human makes the final decision.
 
 Keep the project read-only. Only the facilitator writes local review notes. Never edit code, change Git state, post comments, update a PR, or run the standalone council’s automatic fix and scoring loop during a guided review. Questions, suggested replacements and approvals are review feedback. Begin implementation separately only when the user explicitly asks for fixes.
 
@@ -22,24 +22,32 @@ For a **new review**, establish the exact comparison. Show the repository, branc
 - Honor explicit choices in the request. For “review with me using Astra xhigh and Opus high”, skip the picker if both resolve unambiguously. Ask only for missing choices. Never substitute a model or change effort silently. If delegation is unavailable, say so and offer a solo walkthrough.
 - Wait for selection before dispatch. Use fresh read-only reviewers in parallel, with the selected settings. Follow the host’s delegation rules. When using T3 `delegate_task`, set role `review`. Give each the same scope, constraints and relevant requirements. Keep private data out of briefs.
 
-## Reach a shortlist
+## Have the council choose the code
 
-1. **Independent review.** Each reviewer examines the full comparison. Cover public contracts and compatibility, business rules and data integrity, and user-visible behavior and recovery. Include intentional breaking changes even when tests pass. Ask for ranked decisions, the before/after behavior, affected callers, source locations, evidence, assumptions and gaps. No fixes or nested delegation.
-2. **Verify.** Merge duplicates by behavior. Check claims against real callers, schemas and supported inputs. Reproduce consequential failures with isolated, non-persisting checks where feasible. Record what actually ran. A synthetic failure establishes the tested behavior. Establish reachability separately before calling it a confirmed bug. Distinguish intended trade-offs, conditional risks, false positives and overly strict expectations.
-3. **Deliberate once.** Share the merged candidates and counterevidence with the chosen reviewers for one bounded challenge of impact, assumptions and ranking. In T3 use fresh review delegates for this focused exchange. No second full scan. With one reviewer, challenge their reasoning yourself. Record agreement and serious evidence-backed dissent. Never present silence or a missing reviewer as consensus.
-4. **Prioritize.** Lead with irreversible harm, broken contracts and decisions that need domain knowledge. Keep mechanical churn, tests and refactors in the notes unless they change risk. Show at most five items per batch, count any remaining critical items up front, and retain the rest in the notes. Never invent items to fill a batch.
+1. **Nominate independently.** Give reviewers the pinned diff, requirements and settled domain constraints. Leave previous bug lists and verdicts out of the selection brief. Each reviewer examines the full comparison and ranks specific functions or hunks by the decisions they encode. Ask for the exact location, before and after, affected callers and the judgment needed. Have reviewers return any defects or suspicions separately, after their nominations. No fixes or nested delegation.
+2. **Agree on the reading order.** Merge overlapping nominations. Share only the proposed code locations and decision rationales for one focused discussion of priorities and omissions. In T3 use fresh review delegates for this exchange. With one reviewer, challenge the choices yourself. Preserve material dissent and identify missing reviewers. No second full scan.
+3. **Check the selection.** Favor intentional changes to contracts, business rules, ownership of data, irreversible actions and user-visible defaults. Include decisions even when tests pass. For each pick, remove the bug claim mentally. If no human decision remains, move it to the bug list. Neither bug count nor suspected severity sets the reading order.
+
+## Show two separate lists in chat
+
+**Code to review** comes first. Show up to five ranked entries per batch. Each links to the changed function or hunk, names the commit or PR when useful, summarizes the behavior change and says what the human should decide. Identify what they can skim. Keep tests and mechanical churn in supporting notes unless the user asks. Count any remaining critical decisions and retain them for later. Never pad the list.
+
+**Bug notes** follow the reading list. Show each distinct concern briefly in chat, including speculative bugs. Group confirmed and speculative items separately. Keep the full evidence in the notes. These items never consume a reading slot or require a detour. If none surfaced, skip this section.
+
+- **Confirmed** — Link the code and state the supported trigger and observed or demonstrated outcome.
+- **Speculative** — Link the code, state what might happen under which condition, and name the missing evidence or smallest check. A synthetic failure with unknown real-world reachability belongs here. Omit disproved claims and scenarios the user has ruled out unless new evidence changes them.
+
+Check the diff and real callers for accuracy. Avoid expanding the walkthrough into a bug hunt. Investigate further when the human asks.
 
 ## Walk through one decision at a time
 
-Show the short ranked list once, then open the highest priority item. Use plain language, a precise file and line link, and the smallest useful excerpt. Ask one question, as in this example.
+After the lists, return to the first code selection. Show a precise file and line link and the smallest useful before/after excerpt. Explain the trade-off in plain language, ask one question and wait. For example, a walkthrough might open like this.
 
-> **1/4 · Export format**
+> **1/4 · When does a draft expire?**
 >
-> The CSV export now writes dates as day/month/year. Existing importers expect year-month-day.
+> `expiresAt = createdAt + 30 days` → `expiresAt = lastEdit + 30 days`
 >
-> **Evidence** — The old importer rejected the new sample locally. We don’t know how many customers still use it.
->
-> **Recommendation** — Keep the original format for existing exports. Do we need to support those importers?
+> Each edit now extends the draft’s lifetime. Should an active draft stay available indefinitely?
 
 Pause for the human. Follow their latest interest immediately and keep a bookmark when they jump. No special commands required.
 
@@ -50,10 +58,10 @@ Pause for the human. Follow their latest interest immediately and keep a bookmar
 | “We don’t support that case” | Record the domain constraint. Surface contrary evidence if any, otherwise dismiss with the reason. |
 | “Next” or “skip” | Advance without approving an undecided item. |
 | “Go back” or “I changed my mind” | Reopen the item and preserve the superseded decision. |
-| “Findings”, “pause” or “finish” | Summarize decisions, requested changes and open risks. Save the bookmark and link the notes. |
+| “Findings”, “pause” or “finish” | Summarize decisions and requested changes first. Keep confirmed and speculative bug notes separate. Save the bookmark and link the notes. |
 
 ## Keep the notes useful
 
-Maintain one local Markdown file per session under `~/.local/state/review-with-me/<repo-key>/<session>.md`. Use a stable repository identifier that distinguishes same-named checkouts. Record the comparison and fingerprint, chosen reviewers, checks and gaps, ranked checklist with stable IDs, evidence links, dissent, user decisions and reasons, and the next item. Update after each settled point or interruption. Omit credentials and raw private payloads. If local storage is unavailable, keep a copyable checkpoint in chat and say it was not saved.
+Maintain one local Markdown file per session under `~/.local/state/review-with-me/<repo-key>/<session>.md`. Use a stable repository identifier that distinguishes same-named checkouts. Record the comparison and fingerprint, chosen reviewers, ranked reading list, separate bug notes, checks and gaps, evidence links, dissent, user decisions and reasons, and the next item. Use stable IDs. Update after each settled point or interruption. Omit credentials and raw private payloads. If local storage is unavailable, keep a copyable checkpoint in chat and say it was not saved.
 
 Only explicit human decisions count as approval. Finishing with unresolved items is valid. After separately authorized fixes, verify affected findings and regressions. A new full council requires an explicit request.

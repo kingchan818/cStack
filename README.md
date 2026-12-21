@@ -19,7 +19,7 @@ cStack keeps `run-tickets` and `review-with-me` in [skills/](skills/). The [skil
 | `to-spec` | Turns the conversation into a spec. | Matt Pocock |
 | `to-tickets` | Breaks a spec into tracer-bullet tickets with blocking edges. | Matt Pocock |
 | `run-tickets` | Asks which task agent, QA agent and reviewer council (1–4) to use, then builds the tickets autonomously on a branch ahead of master. | Own |
-| `review-with-me` | Say “review with me” to pick 1–4 reviewers. They compare evidence and prioritize breaking changes. You decide one item at a time, with local notes for resuming later. | Own |
+| `review-with-me` | Say “review with me” to pick 1–4 reviewers. They choose the code worth reading and list confirmed and possible bugs separately. You review one decision at a time and can resume later. | Own |
 | `handoff` | Writes a handoff so another session can continue. | Matt Pocock |
 | `unslop` | Cuts AI tells from writing. | Poteto |
 | `bro` | Restates the last message in plain language. | Poteto |
