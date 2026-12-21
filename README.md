@@ -1,6 +1,6 @@
 # cStack
 
-My own skill stack for coding agents (Claude Code, Codex, and any agent that reads `~/.agents/skills`).
+cStack keeps `run-tickets` and `review-with-me` in [skills/](skills/). The [skills.sh CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-install) restores third-party skills from the commits and hashes in [skills-lock.json](skills-lock.json).
 
 ## Contents
 
@@ -10,8 +10,6 @@ My own skill stack for coding agents (Claude Code, Codex, and any agent that rea
 4. [Credits](#credits)
 
 ## Skills
-
-The workflow runs top to bottom: shape the idea, write the spec, cut tickets, build them.
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -31,19 +29,30 @@ The workflow runs top to bottom: shape the idea, write the spec, cut tickets, bu
 
 ## Install
 
+With Git, Node.js and npm installed, run the following to use the whole stack across projects.
+
 ```sh
 git clone https://github.com/kingchan818/cStack.git
 cd cStack && ./install.sh
 ```
 
-`install.sh` symlinks each folder in `skills/` into `~/.agents/skills` and `~/.claude/skills`. Anything already there under the same name moves to `~/.agents/.cstack-backup/<timestamp>/` first.
+`install.sh` runs a frozen restore into `.agents/skills/` before linking both local and restored skills into `~/.agents/skills/` and `~/.claude/skills/`. It backs up conflicting entries separately under `~/.agents/.cstack-backup/`. Run it again after pulling updates, including when upgrading from a checkout that stored third-party copies in `skills/`.
+
+For a project-only restore, run `npx skills install` from the cStack root. This restores the locked dependencies without changing global links. Git ignores the generated copies and project agent links.
 
 ## Add a skill
 
-1. Copy the skill folder (with its `SKILL.md`) into `skills/`.
-2. Run `./install.sh`.
-3. Add a row to the table above, then commit and push.
+**Third-party skills** — Use `skills add` from the cStack root. This example refreshes `council` from upstream.
+
+```sh
+npx skills add t3dotgg/tstack --skill council --project --agent universal -y
+./install.sh
+```
+
+Use `owner/repo@<full-commit-sha>` to select a specific revision. Review the lockfile diff and update the table and credits as needed. Commit `skills-lock.json` and the documentation. Leave downloaded files in the ignored directory.
+
+**Your own skills** — Add `skills/<name>/SKILL.md`, update the table and run `./install.sh`.
 
 ## Credits
 
-The `full-stop` and `council` skills come from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) under the MIT licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Skills marked Matt Pocock come from [mattpocock/skills](https://github.com/mattpocock/skills) under the MIT licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Skills marked Poteto are adapted from [poteto](https://github.com/poteto)'s skills.
+Upstream sources are [Matt Pocock’s skills](https://github.com/mattpocock/skills), [Poteto’s pstack](https://github.com/cursor/plugins/tree/main/pstack) and [Theo Browne’s tstack](https://github.com/t3dotgg/tstack). See [third-party notices](THIRD_PARTY_NOTICES.md) for the licences.

@@ -52,7 +52,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The `reframe` skill comes from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/f99500fad55ea7f3fd1e54fc392364c0762321bc/pstack/skills/reframe) and is distributed under the following licence.
+The `bro`, `in-your-own-words`, `reframe` and `unslop` skills come from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills) and are distributed under the following licence.
 
 ```
 MIT License
